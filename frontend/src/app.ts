@@ -4,6 +4,7 @@ import { Icon } from './icon';
 import { Photo } from './photo';
 import { catalogCache, read, save } from './storage';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { perfumeUrl, staticPages } from './paths';
 
 type Panel = 'Notas olfativas' | 'Marcas' | 'Filtros' | 'Ficha' | 'Instalar' | 'Menú';
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -16,7 +17,7 @@ const alphabetical = (a: string, b: string) => a.localeCompare(b, 'es');
   templateUrl: './app.html'
 })
 export class App {
-  readonly detailActive = signal(location.pathname.startsWith('/perfume/'));
+  readonly detailActive = signal((staticPages ? location.hash.slice(1) : location.pathname).startsWith('/perfume/'));
   private readonly router = inject(Router);
   readonly families = ['Todos', ...families];
   readonly stages = [
@@ -92,7 +93,7 @@ export class App {
   async load() {
     this.loading.set(true);
     try {
-      const response = await fetch('/api/perfumes', { signal: AbortSignal.timeout(20000) });
+      const response = await fetch(perfumeUrl(), { signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error();
       const data: Perfume[] = await response.json();
       if (!Array.isArray(data) || !data.length) throw new Error();

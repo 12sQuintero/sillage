@@ -5,20 +5,10 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { resolve } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { detail } from './profile';
-import { normalize, Perfume } from '../shared/perfume';
+import { normalize } from '../shared/perfume';
 import { PrismaService } from './prisma.service';
-import type { Prisma } from './generated/prisma/client';
-import { productPage, sources } from './photos';
-
-const selection = {
-  id:true, externalId:true, image:true, name:true, year:true, type:true, gender:true,
-  brand:{select:{name:true}}, families:true, notes:true, description:true, source:true
-} satisfies Prisma.PerfumeSelect;
-
-function present(row: Prisma.PerfumeGetPayload<{select:typeof selection}>): Perfume {
-  return {...row, brand:row.brand.name, photoSource:productPage(row.externalId ?? row.id),
-    families:row.families as Perfume['families'], notes:row.notes as Perfume['notes']};
-}
+import { sources } from './photos';
+import { present, selection } from './public-catalog';
 
 function integer(value: unknown, min:number, max:number) {
   if (value === undefined) return undefined;

@@ -1,7 +1,9 @@
 const { test, expect } = require('@playwright/test');
+const pages = Boolean(process.env.PAGES_URL);
+const prefix = pages ? '/sillage' : '';
 
 test.beforeEach(async ({page}) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('article')).toHaveCount(24,{timeout:15000});
 });
 
@@ -39,7 +41,7 @@ test('sin red conserva la app, las fotos, los favoritos y los apuntes', async ({
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   // El navegador puede activar el worker antes de completar la precarga de Angular.
-  const manifest = await (await page.request.get('/ngsw.json')).json();
+  const manifest = await (await page.request.get('./ngsw.json')).json();
   await expect.poll(() => page.evaluate(async required => {
     const entries = await Promise.all(required.map(url => caches.match(url)));
     return entries.every(Boolean);
@@ -81,7 +83,7 @@ test('amplía la lista y muestra la ficha de 10ML con sus notas traducidas',asyn
   await expect(page.getByRole('dialog')).toContainText('Sándalo');
   await expect(page.getByRole('dialog')).toContainText('10ML Fragrance Index');
   const image = page.locator('.overview img');
-  await expect(image).toHaveAttribute('src','/api/photos/17786.jpg');
+  await expect(image).toHaveAttribute('src',prefix + '/api/photos/17786.' + (pages ? 'webp' : 'jpg'));
   await expect.poll(()=>image.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
 });
 
@@ -94,7 +96,7 @@ test('una foto fallida se sustituye por una ilustración de la familia',async ({
   await expect.poll(()=>img.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
   await page.getByLabel('Buscar perfumes').fill('Nabeel Aaber Sabeel');
   await expect(card).toContainText('Aaber Sabeel');
-  await expect(img).toHaveAttribute('src',/^\/api\/photos\//);
+  await expect(img).toHaveAttribute('src',new RegExp('^' + prefix + '/api/photos/'));
   await expect.poll(()=>img.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
   await card.locator('.quick').click();
   const dialog = page.getByRole('dialog');
@@ -193,8 +195,9 @@ test('una ficha consultada mantiene sus porcentajes e imágenes sin conexión',a
   await photo.scrollIntoViewIfNeeded();
   await photo.evaluate(img=>img.decode());
   const src = await photo.getAttribute('src');
-  await expect.poll(()=>page.evaluate(async url=>!!(await caches.match(url)) &&
-    !!(await caches.match('/api/perfumes/sauvage')),src)).toBe(true);
+  const detail = prefix + '/api/perfumes/sauvage' + (pages ? '.json' : '');
+  await expect.poll(()=>page.evaluate(async ([url,record])=>!!(await caches.match(url)) &&
+    !!(await caches.match(record)),[src,detail])).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('.measure')).toHaveCount(9);

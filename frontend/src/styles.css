@@ -41,7 +41,7 @@ nav button:is(.current,:hover,:focus-visible):after {transform:scaleX(1)}
 
 .hero {
   background:linear-gradient(90deg,rgba(252,246,236,.93) 0%,rgba(252,246,236,.8) 32%,rgba(252,246,236,.28) 58%,transparent 77%),
-  url('/img/hero.webp') center 49% / cover no-repeat;
+  var(--hero-image) center 49% / cover no-repeat;
 }
 .hero .wrap {min-height:clamp(314px,24.5vw,392px);display:flex;flex-direction:column;justify-content:center;padding-block:40px 45px}
 h1 {font-size:clamp(60px,5.7vw,88px);font-weight:500;letter-spacing:-.045em;line-height:1.04}
@@ -197,7 +197,7 @@ textarea {resize:vertical;display:block;font:14px DM}
 @media(max-width:600px){
   .wrap {width:90%}
   .bar {height:65px}
-  .hero {background:linear-gradient(90deg,#fcf4e6f5,#fcf4e6b0 38%,#fcf4e600 75%),url('/img/hero.webp') 75% center/cover}
+  .hero {background:linear-gradient(90deg,#fcf4e6f5,#fcf4e6b0 38%,#fcf4e600 75%),var(--hero-image) 75% center/cover}
   .hero .wrap {padding:26px 0 22px;min-height:0}
   h1 {font-size:clamp(43px,10.5vw,54px);max-width:65%;line-height:.96}
   em {display:block}

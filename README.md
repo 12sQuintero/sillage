@@ -2,7 +2,17 @@
 
 Explorador de perfumes con Angular 22.3.4, NestJS 12.7.4, MySQL 8.4 y Prisma ORM 7.10.1.
 
+[Abrir Sillage en GitHub Pages](https://12squintero.github.io/sillage/) · [Ver la ficha de Sauvage](https://12squintero.github.io/sillage/#/perfume/sauvage)
+
 **Data: [10ML Fragrance Index](https://10ml.com/perfume-api)** · [Condiciones](https://mcp.10ml.com/terms) · [OpenAPI](https://mcp.10ml.com/openapi.json)
+
+## GitHub Pages
+
+La versión pública funciona con una copia estática del catálogo de MySQL. Conserva los filtros, el buscador, las fichas, las imágenes y el modo sin conexión de la PWA. Los favoritos y apuntes se guardan en el navegador de cada visitante. El sitio usa enlaces `#/perfume/:id` para poder abrir las fichas directamente. La versión local sigue consultando Nest y usa `/perfume/:id`.
+
+Para actualizar la web, inicia MySQL y asegúrate de tener los datos y las fotos locales al día. En un equipo nuevo sigue primero el apartado de arranque. Ejecuta `npm run build:pages` para generar solo la carpeta `dist/pages/browser` o `npm run deploy:pages` para compilar y publicar en la rama `gh-pages` de `origin`. El despliegue requiere permisos de escritura y una identidad de Git configurada. GitHub Pages sirve la raíz de esa rama. Subir cambios a `main` por sí solo no actualiza la web.
+
+El exportador comparte con Nest los campos públicos y el cálculo de las fichas. Convierte a WebP las fotos referenciadas y deja fuera la configuración privada, las respuestas originales de 10ML y el resto de la caché. Para probar el despliegue con Playwright, define `PAGES_URL=https://12squintero.github.io/sillage/` en el entorno y ejecuta `npm run test:e2e`.
 
 ## Arranque en un equipo nuevo
 

@@ -5,6 +5,7 @@ import type { PerfumeDetail, Phase } from '../../shared/profile';
 import { App } from './app';
 import { Photo } from './photo';
 import { Icon } from './icon';
+import { asset, perfumeUrl } from './paths';
 
 @Component({
   selector:'s-perfume-page',
@@ -13,6 +14,7 @@ import { Icon } from './icon';
   styleUrl:'./perfume-page.css'
 })
 export class PerfumePage {
+  readonly asset = asset;
   readonly app = inject(App);
   readonly id = input.required<string>();
   readonly perfume = signal<PerfumeDetail|null>(null);
@@ -46,7 +48,7 @@ export class PerfumePage {
       this.phase.set('all');
       this.perfume.set(null);
       this.error.set('');
-      void fetch('/api/perfumes/'+encodeURIComponent(id),{
+      void fetch(perfumeUrl(id),{
         signal:AbortSignal.any([controller.signal,AbortSignal.timeout(15000)])
       }).then(async response=>{
         if(response.status===404){

@@ -65,7 +65,7 @@
         @for (note of notes(); track note.name) {
           <button class="ingredient" (click)="app.choose(note.name,'note')" animate.enter="panel-in">
             @if (note.image && !failed().has(note.name)) {
-              <img loading="lazy" decoding="async" [src]="note.image" (error)="missing(note.name)" alt="">
+              <img loading="lazy" decoding="async" [src]="asset(note.image)" (error)="missing(note.name)" alt="">
             } @else { <span class="missing"><s-icon name="Floral"/></span> }
             <span class="data">
               <span class="label">{{note.name}}@if (note.representative) { <sup>*</sup> }</span>
@@ -84,6 +84,7 @@
       @if (hasRepresentative()) { <p class="explain">* Foto representativa de una variedad, un acorde o una materia afín.</p> }
     </section>
     <div class="sources">
+      <a href="https://10ml.com/perfume-api" target="_blank" rel="noopener noreferrer">Data: 10ML Fragrance Index</a>
       <a [href]="p.source" target="_blank" rel="noopener noreferrer">{{p.externalId ? 'Ver en 10ML' : 'Ficha de la marca'}} <s-icon name="external"/></a>
       @if (p.photoSource) { <a [href]="p.photoSource" target="_blank" rel="noopener noreferrer">Foto del perfume <s-icon name="external"/></a> }
       <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener noreferrer">Votos y notas · LeDecanteur / Fragrantica <s-icon name="external"/></a>

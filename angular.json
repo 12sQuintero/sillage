@@ -24,6 +24,11 @@
               "outputHashing": "all",
               "budgets": [{ "type": "initial", "maximumWarning": "450kB", "maximumError": "750kB" }]
             },
+            "pages": {
+              "baseHref": "/sillage/",
+              "outputPath": "dist/pages",
+              "define": { "STATIC_PAGES": "true" }
+            },
             "development": { "optimization": false, "sourceMap": true }
           },
           "defaultConfiguration": "production"

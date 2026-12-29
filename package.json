@@ -20,6 +20,8 @@
     "db:setup": "npm run db:up && npm run db:migrate && npm run db:seed",
     "db:studio": "prisma studio",
     "build": "npm run build:api && ng build",
+    "build:pages": "npm run build:api && ng build --configuration production,pages && node scripts/pages.mjs",
+    "deploy:pages": "npm run build:pages && node scripts/publish-pages.mjs",
     "start": "node dist/api/backend/main.js",
     "test": "npm run build:api && node --test tests/api.test.cjs",
     "test:e2e": "playwright test"
@@ -51,6 +53,7 @@
     "@types/node": "^24.0.0",
     "concurrently": "^9.2.0",
     "prisma": "7.10.1",
+    "sharp": "0.35.6",
     "typescript": "~6.0.0"
   }
 }
