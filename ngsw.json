@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798526997578,
+  "timestamp": 1798527333212,
   "index": "/sillage/index.html",
   "assetGroups": [
     {
@@ -11,19 +11,12 @@
         "ignoreVary": true
       },
       "urls": [
-        "/sillage/chunk-I4A5PU5P.js",
-        "/sillage/chunk-ZPJJNERL.js",
+        "/sillage/chunk-3VQYGZCZ.js",
+        "/sillage/chunk-E4DKMF5A.js",
         "/sillage/icon-180.png",
         "/sillage/icon-192.png",
         "/sillage/icon-512.png",
         "/sillage/icon.svg",
-        "/sillage/img/acqua.webp",
-        "/sillage/img/aventus.webp",
-        "/sillage/img/baccarat.webp",
-        "/sillage/img/bleu.webp",
-        "/sillage/img/chance.webp",
-        "/sillage/img/coco.webp",
-        "/sillage/img/delina.webp",
         "/sillage/img/family-0.webp",
         "/sillage/img/family-1.webp",
         "/sillage/img/family-2.webp",
@@ -31,6 +24,31 @@
         "/sillage/img/family-4.webp",
         "/sillage/img/family-5.webp",
         "/sillage/img/hero.webp",
+        "/sillage/index.html",
+        "/sillage/main-HCFEOP77.js",
+        "/sillage/manifest.webmanifest",
+        "/sillage/media/cormorant-garamond-latin-wght-italic-KRXHK554.woff2",
+        "/sillage/media/cormorant-garamond-latin-wght-normal-4FE62EYH.woff2",
+        "/sillage/media/dm-sans-latin-wght-normal-X7UMQEPN.woff2",
+        "/sillage/styles-2UPWIEU6.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "ilustraciones",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/sillage/img/acqua.webp",
+        "/sillage/img/aventus.webp",
+        "/sillage/img/baccarat.webp",
+        "/sillage/img/bleu.webp",
+        "/sillage/img/chance.webp",
+        "/sillage/img/coco.webp",
+        "/sillage/img/delina.webp",
         "/sillage/img/jadore.webp",
         "/sillage/img/libre.webp",
         "/sillage/img/light.webp",
@@ -41,14 +59,7 @@
         "/sillage/img/shalimar.webp",
         "/sillage/img/terre.webp",
         "/sillage/img/tobacco.webp",
-        "/sillage/img/vie.webp",
-        "/sillage/index.html",
-        "/sillage/main-6PKYKDIU.js",
-        "/sillage/manifest.webmanifest",
-        "/sillage/media/cormorant-garamond-latin-wght-italic-KRXHK554.woff2",
-        "/sillage/media/cormorant-garamond-latin-wght-normal-4FE62EYH.woff2",
-        "/sillage/media/dm-sans-latin-wght-normal-X7UMQEPN.woff2",
-        "/sillage/styles-2UPWIEU6.css"
+        "/sillage/img/vie.webp"
       ],
       "patterns": []
     }
@@ -84,8 +95,8 @@
     }
   ],
   "hashTable": {
-    "/sillage/chunk-I4A5PU5P.js": "c668c7a45c280cf106ac1a121b43df0fdcc4e957",
-    "/sillage/chunk-ZPJJNERL.js": "98de2e61f11711b9905d6d48cdd77aed3aaa4f55",
+    "/sillage/chunk-3VQYGZCZ.js": "28d9332a42663b7e3edb7dd41d59e77a6273b4e1",
+    "/sillage/chunk-E4DKMF5A.js": "cd55b208ee1acd25d9ca149d1509b587c0c1a3a9",
     "/sillage/icon-180.png": "a8c0a35ceb7c40a92c766bff67248ffbca6798a1",
     "/sillage/icon-192.png": "1136bd1bb1fc99cd1c83c1c92aac19d389335f1a",
     "/sillage/icon-512.png": "0b250524e3b91eb1f62a1930f01901acdeb11f5e",
@@ -115,8 +126,8 @@
     "/sillage/img/terre.webp": "f6ec126400e79d87937d0e9ea9761682f8a41472",
     "/sillage/img/tobacco.webp": "91028c0f38f1ec3771b56d86bc4b77c03c8f39dc",
     "/sillage/img/vie.webp": "338ccf7b9df17f10f78d3e0dc8bd28f7e9c26ed9",
-    "/sillage/index.html": "097b36d6f7d39925bd96e2130773754197814026",
-    "/sillage/main-6PKYKDIU.js": "f30e71f1c853424f598eb09c3753534f61ecb17d",
+    "/sillage/index.html": "dd8e186962ad0bd89011f505fd2f0d4d73641201",
+    "/sillage/main-HCFEOP77.js": "d5c952573cd42a4e0fa54b231e73b4c688342f30",
     "/sillage/manifest.webmanifest": "5857527097993b45ba23e72b84f83d57177cfa2f",
     "/sillage/media/cormorant-garamond-latin-wght-italic-KRXHK554.woff2": "52ea38a7d8d6b615e3e7b9bd55e62b76c988a2b0",
     "/sillage/media/cormorant-garamond-latin-wght-normal-4FE62EYH.woff2": "74db058fe06da79b5dbf5b33d12041ddd45de510",
