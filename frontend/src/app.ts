@@ -89,6 +89,9 @@ export class App {
 
   constructor() { void this.load(); }
 
+  @HostListener('window:offline')
+  disconnected() { this.offline.set(true); }
+
   @HostListener('window:online')
   async load() {
     this.loading.set(true);
@@ -98,7 +101,8 @@ export class App {
       const data: Perfume[] = await response.json();
       if (!Array.isArray(data) || !data.length) throw new Error();
       this.catalog.set(data);
-      this.offline.set(false);
+      // Pages puede responder desde la caché HTTP incluso sin conexión.
+      this.offline.set(!navigator.onLine);
       try { await catalogCache(data); } catch { this.storageError.set(true); }
     } catch {
       if (!this.catalog().length) {

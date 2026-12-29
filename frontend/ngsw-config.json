@@ -3,7 +3,11 @@
   "assetGroups": [{
     "name": "sillage",
     "installMode": "prefetch",
-    "resources": { "files": ["/index.html", "/*.css", "/*.js", "/icon*", "/manifest.webmanifest", "/media/**", "/img/**"] }
+    "resources": { "files": ["/index.html", "/*.css", "/*.js", "/icon*", "/manifest.webmanifest", "/media/**", "/img/hero.webp", "/img/family-*.webp"] }
+  }, {
+    "name": "ilustraciones",
+    "installMode": "lazy",
+    "resources": { "files": ["/img/**"] }
   }],
   "dataGroups": [{
     "name": "fotos",

@@ -34,10 +34,7 @@ test('familia, filtros, ordenación y directorio de marcas', async ({page}) => {
   await expect(page.locator('article').first()).toContainText('Terre d’Hermès');
 });
 
-test('sin red conserva la app, las fotos, los favoritos y los apuntes', async ({page,context}) => {
-  await page.getByLabel('Favorito: Sauvage',{exact:true}).click();
-  await page.locator('.quick').first().click();
-  await page.getByLabel('Mis apuntes').fill('Para verano');
+async function waitForOfflineReady(page) {
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   // El navegador puede activar el worker antes de completar la precarga de Angular.
@@ -45,8 +42,17 @@ test('sin red conserva la app, las fotos, los favoritos y los apuntes', async ({
   await expect.poll(() => page.evaluate(async required => {
     const entries = await Promise.all(required.map(url => caches.match(url)));
     return entries.every(Boolean);
-  }, Object.keys(manifest.hashTable)), { timeout: 15000 }).toBe(true);
+  }, manifest.assetGroups.filter(group => group.installMode === 'prefetch').flatMap(group => group.urls)),
+  { timeout: 30000 }).toBe(true);
+}
+
+test('sin red conserva la app, las fotos, los favoritos y los apuntes', async ({page,context}) => {
+  await page.getByLabel('Favorito: Sauvage',{exact:true}).click();
+  await page.locator('.quick').first().click();
+  await page.getByLabel('Mis apuntes').fill('Para verano');
+  await waitForOfflineReady(page);
   await context.setOffline(true);
+  await expect(page.locator('.status')).toBeAttached();
   await page.reload();
   await expect(page.locator('.status')).toBeVisible();
   await expect(page.locator('article')).toHaveCount(24);
@@ -198,6 +204,7 @@ test('una ficha consultada mantiene sus porcentajes e imágenes sin conexión',a
   const detail = prefix + '/api/perfumes/sauvage' + (pages ? '.json' : '');
   await expect.poll(()=>page.evaluate(async ([url,record])=>!!(await caches.match(url)) &&
     !!(await caches.match(record)),[src,detail])).toBe(true);
+  await waitForOfflineReady(page);
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('.measure')).toHaveCount(9);
