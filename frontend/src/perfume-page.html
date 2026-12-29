@@ -1,0 +1,94 @@
+<div class="wrap page">
+  <a class="back" routerLink="/"><s-icon name="arrow"/>Volver al catálogo</a>
+  @if (perfume(); as p) {
+    <section class="identity" aria-labelledby="name" animate.enter="panel-in">
+      <s-photo [perfume]="p" [detail]="true"/>
+      <div class="details-copy">
+        <small>{{p.brand}}</small>
+        <h1 id="name">{{p.name}}</h1>
+        <div class="meta">@if (p.type) { {{p.type}} <i></i> } {{p.gender}} @if (p.year) { <i></i> {{p.year}} }</div>
+        <div class="tags">@for (tag of p.families; track tag) { <span [attr.data-tag]="tag">{{tag}}</span> }</div>
+        <p>{{p.description}}</p>
+        <div class="tools">
+          <button class="primary" (click)="app.open('Ficha',p)"><s-icon name="eye"/>Vista rápida</button>
+          <button class="chip bookmark" (click)="app.toggle(p.id)" [attr.aria-pressed]="app.favorites().includes(p.id)">
+            <s-icon name="heart"/>{{app.favorites().includes(p.id) ? 'Guardado' : 'Guardar'}}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="usage" aria-labelledby="usage" animate.enter="panel-in">
+      <h2 id="usage">Cuándo usarlo</h2>
+      <div class="charts">
+        @for (chart of charts; track chart.key) {
+          @let values = p.profile[chart.key];
+          <section class="chart">
+            <h3><s-icon [name]="chart.icon"/>{{chart.title}}</h3>
+            @for (value of values.percentages; track $index) {
+              <div class="measure" [class.leading]="value === max(values.percentages)">
+                <span>{{chart.labels[$index]}}</span>
+                <div class="track" aria-hidden="true"><div [style.width.%]="value"></div></div>
+                <strong>{{value}} %</strong>
+              </div>
+            } @empty { <p>Sin datos suficientes</p> }
+            @if (values.percentages.length) {
+              <p>{{values.votes ? values.votes.toLocaleString('es-ES')+' votos' : chart.key==='time' && p.profile.timeByFamily ? 'Estimación por familia olfativa' : 'Estimación'}}</p>
+            }
+          </section>
+        }
+      </div>
+      <details>
+        <summary>Cómo se calculan los porcentajes</summary>
+        <p>Cada grupo reparte el 100 % de las preferencias. Las estaciones y el horario usan votos de la comunidad de Fragrantica. Si faltan votos, se reparten las preferencias entre las estaciones u ocasiones indicadas por 10ML. Día incluye oficina y uso diurno. Noche incluye tarde y citas nocturnas.</p>
+        @if (p.profile.timeByFamily) {
+          <p>Este perfume carece de datos de horario. Para estimarlo se han agrupado votos de otros perfumes de la misma familia olfativa de 10ML.</p>
+        }
+        <p>El clima se estima a partir de las estaciones. Se usan invierno para frío, la media de primavera y otoño para templado y verano para cálido. Los tres valores se ajustan para sumar el 100 %.</p>
+      </details>
+    </section>
+    <section class="notes" aria-labelledby="notes">
+      <h2 id="notes">Pirámide olfativa</h2>
+      <p class="explain">Selecciona una nota para descubrir otros perfumes que la comparten.</p>
+      <div class="phases" aria-label="Fase olfativa">
+        <button class="chip" [attr.aria-pressed]="phase()==='all'" (click)="phase.set('all')">Todas</button>
+        @for (stage of app.stages; track stage.key) {
+          <button class="chip" [attr.aria-pressed]="phase()===stage.key" (click)="phase.set(stage.key)">{{stage.title}}</button>
+        }
+      </div>
+      <h3>{{hasWeights() ? 'Intensidad percibida' : 'Presencia por fases'}}</h3>
+      <p class="explain">
+        @if (hasWeights()) { Escala de 0 a 100 basada en los votos sobre qué notas se perciben con más fuerza. }
+        @else { Las barras indican en cuántas de las tres fases aparece cada nota. }
+        La fórmula y las cantidades reales de ingredientes no están publicadas en el catálogo.
+      </p>
+      <div class="ingredients">
+        @for (note of notes(); track note.name) {
+          <button class="ingredient" (click)="app.choose(note.name,'note')" animate.enter="panel-in">
+            @if (note.image && !failed().has(note.name)) {
+              <img loading="lazy" decoding="async" [src]="note.image" (error)="missing(note.name)" alt="">
+            } @else { <span class="missing"><s-icon name="Floral"/></span> }
+            <span class="data">
+              <span class="label">{{note.name}}@if (note.representative) { <sup>*</sup> }</span>
+              <span class="phase">@for (key of note.phases; track key) { {{$first ? '' : ' · '}}{{stages[key]}} }</span>
+              @if (hasWeights() && note.intensity===null) { <span class="no-score">Sin puntuación</span> }
+              @else {
+                <span class="score">
+                  <span class="track" aria-hidden="true"><span [style.width.%]="hasWeights() ? note.intensity : note.phases.length*100/3"></span></span>
+                  <span>{{hasWeights() ? note.intensity+'/100' : note.phases.length+'/3'}}</span>
+                </span>
+              }
+            </span>
+          </button>
+        } @empty { <p>No hay notas registradas para esta fase.</p> }
+      </div>
+      @if (hasRepresentative()) { <p class="explain">* Foto representativa de una variedad, un acorde o una materia afín.</p> }
+    </section>
+    <div class="sources">
+      <a [href]="p.source" target="_blank" rel="noopener noreferrer">{{p.externalId ? 'Ver en 10ML' : 'Ficha de la marca'}} <s-icon name="external"/></a>
+      @if (p.photoSource) { <a [href]="p.photoSource" target="_blank" rel="noopener noreferrer">Foto del perfume <s-icon name="external"/></a> }
+      <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener noreferrer">Votos y notas · LeDecanteur / Fragrantica <s-icon name="external"/></a>
+    </div>
+  } @else if (error()) {
+    <div class="empty" role="alert"><h2>{{error()}}</h2><a routerLink="/">Explorar perfumes</a></div>
+  } @else { <div class="empty" role="status">Cargando la ficha…</div> }
+</div>

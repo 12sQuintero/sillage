@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Sillage · Explorador de perfumes",
+  "short_name": "Sillage",
+  "lang": "es",
+  "description": "Explora perfumes y sus notas olfativas. Guarda tus favoritos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fcfaf7",
+  "theme_color": "#28231f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext", "target": "ES2022", "types": ["node"],
+    "rootDir": "..", "outDir": "../dist/api",
+    "strict": true, "skipLibCheck": true, "resolveJsonModule": true,
+    "experimentalDecorators": true, "emitDecoratorMetadata": true
+  },
+  "include": ["*.ts", "../shared/*.ts"]
+}

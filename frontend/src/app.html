@@ -1,0 +1,203 @@
+<header>
+  <div class="wrap bar">
+    <button class="brand" (click)="navigate()" aria-label="Sillage, inicio">
+      <svg viewBox="0 0 42 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+        <path d="M21 2C16 11 5 20 5 29a16 16 0 0 0 32 0C37 20 26 11 21 2Z"/>
+        <path d="M21 2c-8 20 21 29 0 43M21 45c7-15-14-20-2-39M20 44c-15-11-3-18-5-33M23 7c1 10 18 26 0 37"/>
+      </svg>Sillage
+    </button>
+    <nav>
+      <button [class.current]="!detailActive() && !onlyFavorites()" (click)="navigate()">Explorar</button>
+      <button (click)="open('Notas olfativas')">Notas olfativas</button>
+      <button (click)="open('Marcas')">Marcas</button>
+    </nav>
+    <div class="actions">
+      <button class="favorites" [class.chosen]="onlyFavorites() && !detailActive()" (click)="navigate(detailActive() || !onlyFavorites())" aria-label="Favoritos" [attr.aria-pressed]="onlyFavorites() && !detailActive()">
+        <s-icon name="heart"/><span>Favoritos</span>
+        @if (favorites().length) { <b>{{favorites().length}}</b> }
+      </button>
+      @if (!installed()) {
+        <button class="download" (click)="install()" aria-label="Instalar aplicación" title="Instalar aplicación"><s-icon name="install"/></button>
+      }
+      <button class="mobile" (click)="open('Menú')" aria-label="Menú"><s-icon name="menu"/></button>
+    </div>
+  </div>
+</header>
+<main>
+  <router-outlet (activate)="detailActive.set(true)" (deactivate)="detailActive.set(false)"/>
+  @if (!detailActive()) {
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        @if (onlyFavorites()) {
+          <div animate.enter="copy-in" animate.leave="copy-out">
+            <h1>Mis <em>favoritos</em></h1>
+            <p>Tu colección personal de perfumes.</p>
+          </div>
+        } @else {
+          <div animate.enter="copy-in" animate.leave="copy-out">
+            <h1>Descubre tu <em>esencia</em></h1>
+            <p>Explora perfumes, marcas y notas olfativas.</p>
+          </div>
+        }
+      </div>
+      <form role="search" (submit)="$event.preventDefault(); showResults()">
+        <s-icon name="search"/>
+        <input type="search" aria-label="Buscar perfumes" placeholder="Perfume, marca o nota…" [value]="query()" (input)="query.set($event.target.value)">
+        @if (query()) { <button class="clear" type="button" aria-label="Borrar búsqueda" (click)="query.set('')"><s-icon name="close"/></button> }
+        <button class="primary">Buscar</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="wrap" id="results" aria-labelledby="heading">
+    <div class="toolbar">
+      <div class="categories" aria-label="Familia olfativa">
+        @for (f of families; track f) {
+          <button class="chip" [attr.aria-pressed]="family() === f" (click)="family.set(f)"><s-icon [name]="f"/>{{f}}</button>
+        }
+      </div>
+      <button class="chip filter" [class.applied]="active().length" (click)="open('Filtros')">
+        <s-icon name="filters"/>Filtros @if (active().length) { ({{active().length}}) }
+      </button>
+    </div>
+    @if (storageError()) { <p role="alert">El navegador no permite guardar datos en este dispositivo.</p> }
+    @if (offline() && catalog().length) { <p class="status">Sin conexión al servidor. Mostrando el catálogo guardado.</p> }
+    <div class="heading">
+      <h2 id="heading" aria-live="polite">{{ onlyFavorites() ? 'Tus favoritos' : filtered() ? 'Resultados' : 'Explorar perfumes' }}
+        <span>{{results().length}}</span>
+      </h2>
+      <label class="sort">
+        <s-icon name="sort"/>
+        <select #ordering aria-label="Ordenar por" (change)="sort.set(ordering.value)" [value]="sort()">
+          <option>Destacados</option><option>Nombre A–Z</option><option>Marca A–Z</option><option>Más recientes</option>
+        </select>
+        <s-icon name="down"/>
+      </label>
+    </div>
+    @if (filtered()) {
+      <div class="summary">
+        @if (query().trim()) { <span>«{{ query() }}»</span> }
+        @for (item of active(); track item) { <span>{{item}}</span> }
+        <button class="link" (click)="reset()">Limpiar filtros</button>
+      </div>
+    }
+    <div class="grid" [class.searching]="query().length > 0">
+      @for (p of visible(); track p.id) {
+        <article animate.enter="card-in" [style.--order]="$index % 24">
+          <a class="card" [class.origin]="selected() === p" [routerLink]="['/perfume',p.id]" [attr.aria-label]="'Ver ' + p.name + ' de ' + p.brand">
+            <div class="photo">
+              <s-photo [perfume]="p"/>
+            </div>
+            <div class="caption">
+              <small>{{p.brand}}</small>
+              <h3>{{p.name}}</h3>
+              <div class="meta">@if (p.type) { {{p.type}} <i></i> } {{p.gender}}</div>
+              <div class="tags">@for (tag of p.families; track tag) { <span [attr.data-tag]="tag">{{tag}}</span> }</div>
+            </div>
+          </a>
+          <button class="quick" (click)="open('Ficha', p)" [attr.aria-label]="'Vista rápida de ' + p.name + ' de ' + p.brand"><s-icon name="eye"/>Vista rápida</button>
+          <button class="save" [attr.aria-pressed]="favorites().includes(p.id)" [attr.aria-label]="'Favorito: '+p.name" (click)="toggle(p.id)"><s-icon name="heart"/></button>
+        </article>
+      } @empty {
+        <div class="empty" animate.enter="panel-in">
+          @if (loading()) { Cargando perfumes… }
+          @else if (offline() && !catalog().length) {
+            <h3>No se pudo cargar el catálogo</h3><button class="primary" (click)="load()">Reintentar</button>
+          } @else if (onlyFavorites() && !favorites().length) {
+            <s-icon name="heart"/><h3>Aún no tienes favoritos</h3><p>Pulsa el corazón de un perfume para guardarlo aquí.</p>
+            <button class="primary" (click)="navigate()">Explorar perfumes</button>
+          } @else {
+            <h3>No hay coincidencias</h3><p>Prueba con otra nota, marca o familia olfativa.</p>
+            <button class="primary" (click)="reset()">Ver todos</button>
+          }
+        </div>
+      }
+    </div>
+    @if (results().length > visibleCount()) {
+      <div class="more"><button class="primary" (click)="visibleCount.set(visibleCount()+24)">Ver más perfumes</button></div>
+    }
+    <div class="credit"><a href="https://10ml.com/perfume-api" target="_blank" rel="noopener noreferrer">Data: 10ML Fragrance Index</a></div>
+  </section>
+  }
+</main>
+<footer class="wrap">Sillage <span>Índice de fotos · <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener noreferrer">LeDecanteur / Fragrantica</a></span></footer>
+
+<dialog #dialog aria-labelledby="dialog-title" [class.details]="panel() === 'Ficha'"
+  (cancel)="$event.preventDefault(); close()" (click)="$event.target === dialog && close()">
+  <button class="close" (click)="close()" aria-label="Cerrar" autofocus><s-icon name="close"/></button>
+  <div class="content">
+    @if (selected(); as p) {
+      <div class="overview">
+        <s-photo [perfume]="p" [detail]="true"/>
+        <div class="intro">
+          <small>{{p.brand}}</small>
+          <h2 id="dialog-title">{{p.name}}</h2>
+          <div class="meta">@if (p.type) { {{p.type}} <i></i> } {{p.gender}} @if (p.year) { <i></i> {{p.year}} }</div>
+          <div class="tags">@for (tag of p.families; track tag) { <span [attr.data-tag]="tag">{{tag}}</span> }</div>
+          <p>{{p.description}}</p>
+          @if (!detailActive()) {
+            <a class="full-link" [routerLink]="['/perfume',p.id]" (click)="leavePreview()">Ver ficha completa <s-icon name="arrow"/></a>
+          }
+        </div>
+      </div>
+      <div class="info">
+        <h3>Notas olfativas</h3>
+        @for (stage of stages; track stage.key) {
+          <div class="stage">
+            <strong>{{stage.title}}</strong>
+            <div>@for (note of p.notes[stage.key]; track note) { <button (click)="choose(note)">{{note}}</button> } @empty { <span>Sin especificar</span> }</div>
+          </div>
+        }
+        <div class="reference">Pirámide orientativa · <a [href]="p.source" target="_blank" rel="noopener noreferrer">{{p.externalId ? 'Ver en 10ML' : 'Ficha de la marca'}} <s-icon name="external"/></a></div>
+        @if (p.externalId) { <a class="reference" href="https://10ml.com/perfume-api" target="_blank" rel="noopener noreferrer">Data: 10ML Fragrance Index</a> }
+        @if (p.photoSource) { <a class="reference" [href]="p.photoSource" target="_blank" rel="noopener noreferrer">Fuente de la foto <s-icon name="external"/></a> }
+        <label class="memo">Mis apuntes
+          <textarea #memoText placeholder="¿Qué te recuerda este perfume?" rows="2" [value]="memos()[p.id] || ''" (input)="writeMemo(p.id, memoText.value)"></textarea>
+        </label>
+        <div class="hint">{{storageError() ? 'No se pudo guardar en el dispositivo.' : 'Guardado automático en este dispositivo'}}</div>
+        <button class="primary wide" (click)="toggle(p.id)"><s-icon name="heart"/>{{favorites().includes(p.id) ? 'Quitar de favoritos' : 'Añadir a favoritos'}}</button>
+      </div>
+    } @else {
+      <h2 id="dialog-title">{{panel()}}</h2>
+      @switch (panel()) {
+        @case ('Menú') {
+          <button class="row" (click)="navigate()">Explorar <s-icon name="arrow"/></button>
+          <button class="row" (click)="open('Notas olfativas')">Notas olfativas <s-icon name="arrow"/></button>
+          <button class="row" (click)="open('Marcas')">Marcas <s-icon name="arrow"/></button>
+          <button class="row" (click)="navigate(true)">Favoritos <s-icon name="heart"/></button>
+        }
+        @case ('Instalar') {
+          <p>Abre Sillage como una aplicación y consulta el catálogo sin conexión tras la primera carga.</p>
+          <p><strong>Chrome o Edge</strong><br>En el menú del navegador, busca la opción de instalar esta aplicación.</p>
+          <p><strong>Safari en iPhone o iPad</strong><br>Pulsa Compartir y elige «Añadir a pantalla de inicio».</p>
+        }
+        @case ('Filtros') {
+          <div class="fields">
+            <label>Género<select #pickgender [value]="draft().gender" (change)="edit('gender',pickgender.value)">
+              <option value="">Todos</option><option>Mujer</option><option>Hombre</option><option>Unisex</option>
+            </select></label>
+            <label>Concentración<select #picktype [value]="draft().type" (change)="edit('type',picktype.value)">
+              <option value="">Todas</option>@for (type of types(); track type) { <option [value]="type" [selected]="draft().type === type">{{type}}</option> }
+            </select></label>
+            <label>Marca<select #pickbrand [value]="draft().brand" (change)="edit('brand',pickbrand.value)">
+              <option value="">Todas</option>@for (brand of brands(); track brand) { <option [value]="brand" [selected]="draft().brand === brand">{{brand}}</option> }
+            </select></label>
+            <label>Nota olfativa<select #picknote [value]="draft().note" (change)="edit('note',picknote.value)">
+              <option value="">Todas</option>@for (note of notes(); track note) { <option [value]="note" [selected]="draft().note === note">{{note}}</option> }
+            </select></label>
+          </div>
+          <div class="buttons"><button class="link" (click)="reset(); close()">Limpiar filtros</button><button class="primary" (click)="apply()">Aplicar filtros</button></div>
+        }
+        @default {
+          <input class="finder" type="search" placeholder="Buscar en la lista…" aria-label="Buscar en la lista" [value]="findEntry()" (input)="findEntry.set($event.target.value)">
+          <div class="entries" animate.enter="panel-in">
+            @for (entry of entries(); track entry.item) {
+              <button class="row" (click)="choose(entry.item)">{{entry.item}} <span>{{entry.count}} <s-icon name="arrow"/></span></button>
+            } @empty { <p>No hay coincidencias.</p> }
+          </div>
+        }
+      }
+    }
+  </div>
+</dialog>

@@ -1,0 +1,18 @@
+{
+  "index": "/index.html",
+  "assetGroups": [{
+    "name": "sillage",
+    "installMode": "prefetch",
+    "resources": { "files": ["/index.html", "/*.css", "/*.js", "/icon*", "/manifest.webmanifest", "/media/**", "/img/**"] }
+  }],
+  "dataGroups": [{
+    "name": "fotos",
+    "urls": ["/api/photos/**", "/api/ingredients/**"],
+    "cacheConfig": { "strategy": "performance", "maxSize": 1800, "maxAge": "30d" }
+  }, {
+    "name": "fichas",
+    "urls": ["/api/perfumes/**"],
+    "cacheConfig": { "strategy": "freshness", "timeout":"3s", "maxSize":100, "maxAge":"30d" }
+  }],
+  "navigationUrls": ["/**", "!/**/*.*", "!/api/**"]
+}

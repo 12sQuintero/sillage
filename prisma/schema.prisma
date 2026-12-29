@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output = "../backend/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Brand {
+  id       String    @id @db.VarChar(64)
+  name     String
+  perfumes Perfume[]
+
+  @@index([name])
+}
+
+model Perfume {
+  id          String    @id
+  externalId  String?   @unique
+  name        String
+  brandId     String    @db.VarChar(64)
+  brand       Brand     @relation(fields: [brandId], references: [id])
+  year        Int?
+  gender      String    @db.VarChar(32)
+  type        String    @db.VarChar(96)
+  families    Json
+  notes       Json
+  description String    @db.Text
+  source      String    @db.Text
+  image       String?   @db.VarChar(96)
+  position    Int
+  searchText  String    @db.Text
+  original    Json?
+  importedAt  DateTime  @default(now())
+
+  @@index([position])
+  @@index([brandId, name])
+  @@index([year])
+}
