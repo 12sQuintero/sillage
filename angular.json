@@ -15,7 +15,11 @@
             "index": "frontend/src/index.html",
             "browser": "frontend/src/main.ts",
             "tsConfig": "frontend/tsconfig.json",
-            "assets": [{ "glob": "**/*", "input": "frontend/public" }],
+            "assets": [
+              { "glob": "**/*", "input": "frontend/public" },
+              { "glob": "*", "input": ".cache/scan", "output": "scan" }
+            ],
+            "allowedCommonJsDependencies": ["tesseract.js","regenerator-runtime/runtime"],
             "styles": ["frontend/src/styles.css"]
           },
           "configurations": {

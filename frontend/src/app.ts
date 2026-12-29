@@ -5,15 +5,16 @@ import { Photo } from './photo';
 import { catalogCache, read, save } from './storage';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { perfumeUrl, staticPages } from './paths';
+import { Scanner } from './scanner';
 
-type Panel = 'Notas olfativas' | 'Marcas' | 'Filtros' | 'Ficha' | 'Instalar' | 'Menú';
+type Panel = 'Notas olfativas' | 'Marcas' | 'Filtros' | 'Ficha' | 'Instalar' | 'Menú' | 'Buscar por foto';
 type InstallEvent = Event & { prompt(): Promise<void> };
 const defaults = { gender: '', type: '', brand: '', note: '' };
 const alphabetical = (a: string, b: string) => a.localeCompare(b, 'es');
 
 @Component({
   selector: 'app-root',
-  imports: [Icon, Photo, RouterOutlet, RouterLink],
+  imports: [Icon, Photo, Scanner, RouterOutlet, RouterLink],
   templateUrl: './app.html'
 })
 export class App {
@@ -52,6 +53,7 @@ export class App {
   readonly draft = signal(defaults);
   readonly sort = signal('Destacados');
   readonly panel = signal<Panel>('Menú');
+  readonly scanning = signal(false);
   readonly selected = signal<Perfume | null>(null);
   readonly findEntry = signal('');
   readonly installEvent = signal<InstallEvent | null>(null);
@@ -129,6 +131,7 @@ export class App {
   }
 
   open(panel: Panel, selected?: Perfume) {
+    this.scanning.set(panel === 'Buscar por foto');
     this.panel.set(panel);
     this.selected.set(selected ?? null);
     this.draft.set(this.filters());
@@ -152,6 +155,7 @@ export class App {
   }
 
   private toggleDialog(open: boolean, returnToCard = true) {
+    if (!open) this.scanning.set(false);
     const dialog = this.dialog().nativeElement;
     const change = () => {
       if (!open) return dialog.close();

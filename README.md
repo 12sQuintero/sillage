@@ -14,9 +14,24 @@ Para actualizar la web, inicia MySQL y asegúrate de tener los datos y las fotos
 
 El exportador comparte con Nest los campos públicos y el cálculo de las fichas. Convierte a WebP las fotos referenciadas y deja fuera la configuración privada, las respuestas originales de 10ML y el resto de la caché. Para probar el despliegue con Playwright, define `PAGES_URL=https://12squintero.github.io/sillage/` en el entorno y ejecuta `npm run test:e2e`.
 
+## Buscar por foto
+
+Pulsa la cámara junto al buscador. Puedes hacer una foto con la cámara trasera o elegir una imagen de la galería. Para mejorar la comparación, fotografía un solo frasco de frente, con buena luz y el nombre visible. La cámara requiere HTTPS o localhost y permiso del navegador. La primera búsqueda descarga unos 31 MB de recursos. La PWA los guarda bajo demanda para reutilizarlos sin conexión mientras el navegador conserve la caché.
+
+El análisis se realiza en el dispositivo. La aplicación no sube ni guarda la foto. Al capturar o cerrar el escáner se detiene el vídeo. La política de conexión de la página bloquea peticiones externas, incluidas las métricas de MediaPipe.
+
+El escáner combina dos comparaciones para sugerir hasta tres fichas.
+
+- [MediaPipe Image Embedder](https://ai.google.dev/edge/mediapipe/solutions/vision/image_embedder/web_js) y MobileNet V3 Small comparan la imagen completa y un recorte central con 5.987 fotos distintas. El índice contiene vectores de 1.024 valores cuantizados a 8 bits, uno por foto. Las variantes con la misma foto comparten el vector.
+- [Tesseract.js](https://github.com/naptha/tesseract.js) lee texto de la etiqueta y da más peso a coincidencias del nombre y la marca. Se usa el modelo de caracteres latinos `eng`. Si falla un motor, se indica cuál ha quedado disponible.
+
+Los porcentajes son puntuaciones de similitud. Una etiqueta borrosa, un fondo recargado o varias ediciones con el mismo frasco pueden producir resultados ambiguos.
+
+Los comandos de desarrollo, compilación y publicación ejecutan `npm run scan:index`. Para la primera generación necesitas las fotos de `npm run db:setup`, conexión para descargar el [modelo de Google](https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite) y Chrome instalado. Playwright abre Chrome sin interfaz. También puedes definir `BROWSER_CHANNEL=msedge` para usar Edge. Los recursos se preparan en `.cache/scan` y se copian al compilar. El índice se regenera al cambiar los identificadores de foto. Si sustituyes una imagen con el mismo identificador, ejecuta `npm run scan:index -- --force` antes de compilar.
+
 ## Arranque en un equipo nuevo
 
-Requisitos probados con Node 26.0.0, npm 12.2.2 y Docker Desktop con contenedores Linux. Desde la raíz del proyecto ejecuta
+Requisitos probados con Node 26.0.0, npm 12.2.2, Chrome y Docker Desktop con contenedores Linux. Desde la raíz del proyecto ejecuta
 
 ```sh
 npm ci

@@ -54,6 +54,15 @@ form input {flex:1;min-width:0;padding:0;outline:none!important;border:none;font
 input::placeholder,textarea::placeholder {color:#817c76}
 form input::-webkit-search-cancel-button {display:none}
 .clear s-icon {width:18px}
+.scan-trigger {width:42px;height:42px;flex:none;border-radius:50%;background:#faf4eb}
+.scan-trigger s-icon {color:var(--gold);width:22px}
+.scan-trigger:hover {background:#f2e6d3}
+.scan-trigger:disabled {opacity:.55}
+@media(max-width:600px){
+  form .scan-trigger {width:38px;height:38px}
+  form .scan-trigger s-icon {width:21px}
+}
+@media(max-width:420px){form>s-icon:first-child {display:none}}
 .primary,.chip[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
 .primary {font-weight:500;border-radius:32px;padding:13px 30px}
 form .primary {min-width:114px;font-size:16px}

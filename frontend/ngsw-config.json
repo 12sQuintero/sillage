@@ -5,6 +5,11 @@
     "installMode": "prefetch",
     "resources": { "files": ["/index.html", "/*.css", "/*.js", "/icon*", "/manifest.webmanifest", "/media/**", "/img/hero.webp", "/img/family-*.webp"] }
   }, {
+    "name": "escaner",
+    "installMode": "lazy",
+    "updateMode": "lazy",
+    "resources": { "files": ["/scan/**"] }
+  }, {
     "name": "ilustraciones",
     "installMode": "lazy",
     "resources": { "files": ["/img/**"] }

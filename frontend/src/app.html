@@ -45,6 +45,8 @@
         <s-icon name="search"/>
         <input type="search" aria-label="Buscar perfumes" placeholder="Perfume, marca o nota…" [value]="query()" (input)="query.set($event.target.value)">
         @if (query()) { <button class="clear" type="button" aria-label="Borrar búsqueda" (click)="query.set('')"><s-icon name="close"/></button> }
+        <button class="scan-trigger" type="button" aria-label="Buscar por foto" title="Buscar por foto"
+          [disabled]="!catalog().length" (click)="open('Buscar por foto')"><s-icon name="camera"/></button>
         <button class="primary">Buscar</button>
       </form>
     </div>
@@ -161,6 +163,11 @@
     } @else {
       <h2 id="dialog-title">{{panel()}}</h2>
       @switch (panel()) {
+        @case ('Buscar por foto') {
+          @if (scanning()) {
+            <s-scanner [catalog]="catalog()" (chosen)="leavePreview()"/>
+          }
+        }
         @case ('Menú') {
           <button class="row" (click)="navigate()">Explorar <s-icon name="arrow"/></button>
           <button class="row" (click)="open('Notas olfativas')">Notas olfativas <s-icon name="arrow"/></button>

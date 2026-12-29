@@ -21,9 +21,10 @@ const parent = git('ls-remote', '--heads', 'origin', ref).split(/\s/)[0];
 if (parent) git('fetch', 'origin', ref);
 git('read-tree', '--empty');
 git('add', '--', '.nojekyll', '3rdpartylicenses.txt', 'index.html', 'manifest.webmanifest', '*.js', '*.css',
-  'ngsw.json', 'icon*.png', 'icon.svg', 'img', 'media', 'api');
+  'ngsw.json', 'icon*.png', 'icon.svg', 'img', 'media', 'api', 'scan');
 const files = git('ls-files').split('\n');
 const allowed = [
+  /^scan\/(?:embeddings\.bin|mobilenet\.tflite|vision_wasm_internal\.(?:js|wasm)|worker\.min\.js|tesseract-core-lstm\.wasm\.js|eng\.traineddata\.gz|licenses\.txt)$/,
   /^(?:\.nojekyll|3rdpartylicenses\.txt|index\.html|manifest\.webmanifest|ngsw\.json|icon(?:-\d+\.png|\.svg))$/,
   /^[\w-]+(?:\.min)?\.(?:js|css)$/,
   /^media\/[\w.-]+\.woff2$/,

@@ -1,0 +1,49 @@
+<input hidden #file type="file" accept="image/*" (change)="upload(file)">
+<input hidden #native type="file" accept="image/*" capture="environment" (change)="upload(native)">
+<div class="frame" [class.compact]="state()==='results'" [class.busy]="state()==='processing'">
+  <video #video muted playsinline [hidden]="state()!=='live'"></video>
+  <canvas #preview [hidden]="state()!=='processing' && state()!=='results'" aria-label="Tu foto"></canvas>
+  @if (state()==='idle' || state()==='opening') {
+    <svg class="bottle" viewBox="0 0 124 148" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <rect x="39" y="9" width="46" height="24" rx="4"/><path d="M47 33v11m30-11v11M35 44h54l17 19v60l-10 12H28l-10-12V63z"/>
+      <path d="M19 63h86M35 44l-6 19v60l-1 12m61-91 6 19v60l1 12m-67-12h66M49 10v22m26-22v22"/>
+      <path d="M62 75c-3 6-10 12-10 18a10 10 0 0 0 20 0c0-6-7-12-10-18Z"/>
+    </svg>
+  }
+  @if (state()!=='results') { <div class="corners"></div> }
+</div>
+@if (error()) { <p role="alert">{{error()}}</p> }
+@switch (state()) {
+  @case ('idle') {
+    <p>Centra el frasco sobre un fondo claro y procura que se lea la etiqueta.</p>
+    <div class="actions">
+      <button class="primary" (click)="camera(native)"><s-icon name="camera"/>Abrir cámara</button>
+      <button class="chip" (click)="file.click()"><s-icon name="gallery"/>Galería</button>
+    </div>
+    <small>La foto se analiza en tu dispositivo. La primera vez se descargan los modelos y el índice visual (unos 31 MB).</small>
+  }
+  @case ('live') {
+    <p>Encuadra el frasco completo y evita los reflejos.</p>
+    <button class="primary wide" (click)="capture()"><s-icon name="camera"/>Hacer foto</button>
+  }
+  @case ('results') {
+    <div class="result-title" role="status">
+      <strong>{{matches().length ? 'Posibles coincidencias' : 'Sin coincidencias claras'}}</strong>
+      <span>{{mode() || 'Comparación de frasco y etiqueta'}}</span>
+    </div>
+    @for (match of matches(); track match.perfume.id) {
+      @let p = match.perfume;
+      <a class="match" [routerLink]="['/perfume',p.id]" (click)="chosen.emit()">
+        <div class="photo"><s-photo [perfume]="p"/></div>
+        <div class="text"><span>{{p.brand}}</span><strong>{{p.name}}</strong><span>{{p.type}}</span></div>
+        <b>{{percent(match.score)}} %</b><s-icon name="arrow"/>
+      </a>
+    }
+    <small>{{matches().length ? 'El porcentaje indica similitud, no certeza. Comprueba la concentración en la ficha.' : 'Prueba con más luz o acerca la etiqueta a la cámara.'}}</small>
+    <button class="primary wide" (click)="reset()"><s-icon name="camera"/>Probar otra foto</button>
+  }
+  @default {
+    <p role="status">{{state()==='opening' ? 'Abriendo la cámara…' : 'Comparando el frasco y leyendo la etiqueta…'}}</p>
+    <button class="link" (click)="reset()">Cancelar</button>
+  }
+}
