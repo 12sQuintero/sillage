@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798527333212,
+  "timestamp": 1798535821003,
   "index": "/sillage/index.html",
   "assetGroups": [
     {
@@ -11,8 +11,9 @@
         "ignoreVary": true
       },
       "urls": [
-        "/sillage/chunk-3VQYGZCZ.js",
-        "/sillage/chunk-E4DKMF5A.js",
+        "/sillage/chunk-Co7h0a2Y.js",
+        "/sillage/chunk-DYfdJWo5.js",
+        "/sillage/chunk-RAQkU2Wy.js",
         "/sillage/icon-180.png",
         "/sillage/icon-192.png",
         "/sillage/icon-512.png",
@@ -25,12 +26,31 @@
         "/sillage/img/family-5.webp",
         "/sillage/img/hero.webp",
         "/sillage/index.html",
-        "/sillage/main-HCFEOP77.js",
+        "/sillage/main-XJBKFAQ5.js",
         "/sillage/manifest.webmanifest",
         "/sillage/media/cormorant-garamond-latin-wght-italic-KRXHK554.woff2",
         "/sillage/media/cormorant-garamond-latin-wght-normal-4FE62EYH.woff2",
         "/sillage/media/dm-sans-latin-wght-normal-X7UMQEPN.woff2",
-        "/sillage/styles-2UPWIEU6.css"
+        "/sillage/styles-XCZYBAQJ.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "escaner",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/sillage/scan/embeddings.bin",
+        "/sillage/scan/eng.traineddata.gz",
+        "/sillage/scan/licenses.txt",
+        "/sillage/scan/mobilenet.tflite",
+        "/sillage/scan/tesseract-core-lstm.wasm.js",
+        "/sillage/scan/vision_wasm_internal.js",
+        "/sillage/scan/vision_wasm_internal.wasm",
+        "/sillage/scan/worker.min.js"
       ],
       "patterns": []
     },
@@ -95,8 +115,9 @@
     }
   ],
   "hashTable": {
-    "/sillage/chunk-3VQYGZCZ.js": "28d9332a42663b7e3edb7dd41d59e77a6273b4e1",
-    "/sillage/chunk-E4DKMF5A.js": "cd55b208ee1acd25d9ca149d1509b587c0c1a3a9",
+    "/sillage/chunk-Co7h0a2Y.js": "a7ad6260dec0b43f4b78d3145cf8bac1a60ee384",
+    "/sillage/chunk-DYfdJWo5.js": "58b11ebab19c75942ee7e211129da859b36b33a3",
+    "/sillage/chunk-RAQkU2Wy.js": "a01a8091c1b6ba8aca6ab97af900431c15b4833a",
     "/sillage/icon-180.png": "a8c0a35ceb7c40a92c766bff67248ffbca6798a1",
     "/sillage/icon-192.png": "1136bd1bb1fc99cd1c83c1c92aac19d389335f1a",
     "/sillage/icon-512.png": "0b250524e3b91eb1f62a1930f01901acdeb11f5e",
@@ -126,13 +147,21 @@
     "/sillage/img/terre.webp": "f6ec126400e79d87937d0e9ea9761682f8a41472",
     "/sillage/img/tobacco.webp": "91028c0f38f1ec3771b56d86bc4b77c03c8f39dc",
     "/sillage/img/vie.webp": "338ccf7b9df17f10f78d3e0dc8bd28f7e9c26ed9",
-    "/sillage/index.html": "dd8e186962ad0bd89011f505fd2f0d4d73641201",
-    "/sillage/main-HCFEOP77.js": "d5c952573cd42a4e0fa54b231e73b4c688342f30",
+    "/sillage/index.html": "93f813e2d2daf55b23f174533bf1cf6f61882875",
+    "/sillage/main-XJBKFAQ5.js": "dbec1570519ccc37650a9ccc5e78f1414198442d",
     "/sillage/manifest.webmanifest": "5857527097993b45ba23e72b84f83d57177cfa2f",
     "/sillage/media/cormorant-garamond-latin-wght-italic-KRXHK554.woff2": "52ea38a7d8d6b615e3e7b9bd55e62b76c988a2b0",
     "/sillage/media/cormorant-garamond-latin-wght-normal-4FE62EYH.woff2": "74db058fe06da79b5dbf5b33d12041ddd45de510",
     "/sillage/media/dm-sans-latin-wght-normal-X7UMQEPN.woff2": "c57593e0adc4cf99dd9e67cb782242220a061a9d",
-    "/sillage/styles-2UPWIEU6.css": "ddb9ecb89f4b202125df34d713ac1f374de4cdc2"
+    "/sillage/scan/embeddings.bin": "cd633d0641f3cccfb4a37fac6006eda47baeae8b",
+    "/sillage/scan/eng.traineddata.gz": "02ac561f5b9092eb20ef3d6d86b3f407d2b934b8",
+    "/sillage/scan/licenses.txt": "25c92e7776b5103e8b9165c3ba6efd19e931bd32",
+    "/sillage/scan/mobilenet.tflite": "f5068c7c804b19153f50b8afe2fabd5d3da88743",
+    "/sillage/scan/tesseract-core-lstm.wasm.js": "3bcb00bce79c5dc354731c2d259f274728cc78ea",
+    "/sillage/scan/vision_wasm_internal.js": "f4d4d85dad7a15cdfb093dc7b92e966c971324ed",
+    "/sillage/scan/vision_wasm_internal.wasm": "c78959608ae607643e9cbed61a7e2afcd1cbc75f",
+    "/sillage/scan/worker.min.js": "fcdfc690d75dfa8d3e121b0b35b463f7dcabfc38",
+    "/sillage/styles-XCZYBAQJ.css": "f752b4694115d897e00abd0a591d6ffeecd7425b"
   },
   "navigationUrls": [
     {
